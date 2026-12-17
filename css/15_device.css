@@ -1,0 +1,68 @@
+/* ---- UI detail device shells: phone / tablet / iPhone Duo (outer, unfolded landscape, inner portrait) ----
+   Apple HIG "Designing for iPhone Duo": outer + inner-landscape move bars to a vertical rail on the trailing edge
+   (Back/Close on top, then Done); inner portrait is the only pose that keeps standard horizontal bars.
+   Geometry: outer 466x678 ≈ half of inner landscape 890x626 → book fold, hinge vertical in landscape, horizontal in portrait. */
+.phone.morph{transition:width .85s cubic-bezier(.65,0,.25,1),height .85s cubic-bezier(.65,0,.25,1),transform .85s cubic-bezier(.65,0,.25,1),border-radius .85s,padding .85s}
+.phone .pscreen{display:grid;grid-template-columns:0px 0px minmax(0,1fr) 0px;grid-template-rows:44px minmax(0,1fr);transition:grid-template-columns .85s cubic-bezier(.65,0,.25,1),grid-template-rows .85s cubic-bezier(.65,0,.25,1),border-radius .85s}
+.phone .psb{grid-area:1/1/2/5;transition:opacity .4s}
+.phone .psb:after{display:none}
+.phone .pbody{grid-area:2/3/3/4;min-width:0}
+.prail,.pside,.pgap{min-width:0;overflow:hidden;opacity:0;transition:opacity .5s}
+.prail{grid-area:1/4/3/5;display:flex;flex-direction:column;align-items:center;gap:12px;padding:14px 0 16px;background:rgba(242,242,247,.96);border-left:1px solid rgba(0,0,0,.08);font:600 13px -apple-system,"SF Pro Text","Helvetica Neue",Arial,sans-serif;color:#111;z-index:4}
+.prail .rcam{flex:none;width:28px;height:44px}
+.prail .rbk{font-size:30px;line-height:22px;color:#0a7aff}.prail .rdn{color:#0a7aff;font-size:14px}
+.prail .rsp{flex:1}
+.prail .ri{display:flex;flex-direction:column;align-items:center;gap:3px;font:500 10px -apple-system,"PingFang TC","Noto Sans TC",sans-serif;color:#8e8e93;white-space:nowrap}
+.prail .ri i{width:24px;height:24px;border-radius:7px;background:#c7c7cc}
+.prail .ri.on{color:#0a7aff}.prail .ri.on i{background:#0a7aff}
+.prail .psi{display:flex;gap:2px}.prail .psi i{width:4px;height:9px;border-radius:1px;background:#111}
+.pside{grid-area:2/1/3/2;background:rgba(242,242,247,.97);border-right:1px solid rgba(0,0,0,.08);padding:10px 0;z-index:3}
+.pside h4{margin:4px 18px 10px;font:700 22px -apple-system,"SF Pro Display","PingFang TC","Noto Sans TC",sans-serif;color:#111;white-space:nowrap}
+.pside ul{list-style:none;margin:0 10px;padding:0;background:#fff;border-radius:12px;overflow:hidden}
+.pside li{padding:12px 14px;font:500 15px -apple-system,"PingFang TC","Noto Sans TC",sans-serif;color:#111;border-bottom:1px solid #e5e5ea;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pside li:last-child{border-bottom:0}.pside li.on{background:#0a7aff;color:#fff}
+.pgap{grid-area:2/2/3/3;background:#e9e9ee}
+.pfold,.pcam,.pisl{position:absolute;pointer-events:none;opacity:0;transition:opacity .5s;z-index:8}
+.pfold{background:repeating-linear-gradient(135deg,rgba(255,59,48,.22) 0 6px,rgba(255,59,48,.06) 6px 12px);outline:1px dashed rgba(255,59,48,.85)}
+.pfold span,.pcam span,.pisl span{position:absolute;white-space:nowrap;font:600 11px -apple-system,"PingFang TC","Noto Sans TC",sans-serif;color:#fff;background:rgba(200,40,30,.92);padding:2px 7px;border-radius:5px}
+.pcam{width:22px;height:22px;border-radius:50%;background:radial-gradient(circle,#1b2a3a 0 35%,#050506 40%);outline:1px dashed rgba(255,59,48,.9);outline-offset:4px}
+.pcam span{right:32px;top:2px}
+.pisl{left:50%;top:9px;width:110px;height:30px;margin-left:-55px;border-radius:20px;background:#0b0b0c}
+.pisl span{left:118px;top:6px}
+.phone[data-dev=phone] .pisl{opacity:1}.phone[data-dev=phone] .pisl span{display:none}
+/* rail poses: the app's own bottom tab bar moves into the rail */
+.phone[data-dev=duo-o] .ms-nv,.phone[data-dev=duo-l] .ms-nv{display:none}
+/* tablet: regular width → sidebar + content */
+.phone[data-dev=tab]{width:862px;height:1222px;border-radius:42px;padding:14px}
+.phone[data-dev=tab] .pscreen{border-radius:28px;grid-template-columns:300px 0px minmax(0,1fr) 0px}
+.phone[data-dev=tab] .pside{opacity:1}
+/* Duo outer 466x678 compact: status + tab bar → trailing rail; camera in the corner, aligned with the rail */
+.phone[data-dev=duo-o]{width:490px;height:702px;border-radius:50px;padding:12px}
+.phone[data-dev=duo-o] .pscreen{border-radius:38px;grid-template-columns:0px 0px minmax(0,1fr) 64px;grid-template-rows:0px minmax(0,1fr)}
+.phone[data-dev=duo-o] .psb{opacity:0}
+.phone[data-dev=duo-o] .prail,.phone[data-dev=duo-o] .pcam{opacity:1}
+.phone[data-dev=duo-o] .pcam{right:21px;top:14px}.phone[data-dev=duo-o] .pcam span{right:auto;left:50%;top:30px;transform:translateX(-50%);font-size:10px;padding:1px 5px}
+.phone[data-dev=duo-o] .phb{display:none}
+/* Duo unfolded = inner landscape 890x626: hinge vertical at x=445, two panes split at the hinge, trailing rail */
+.phone[data-dev=duo-l]{width:914px;height:650px;border-radius:40px;padding:12px}
+.phone[data-dev=duo-l] .pscreen{border-radius:28px;grid-template-columns:431px 28px minmax(0,1fr) 64px;grid-template-rows:0px minmax(0,1fr)}
+.phone[data-dev=duo-l] .psb{opacity:0}
+.phone[data-dev=duo-l] .pside{grid-row:1/3}.phone[data-dev=duo-l] .pgap{grid-row:1/3}.phone[data-dev=duo-l] .pbody{grid-row:1/3}
+.phone[data-dev=duo-l] .prail,.phone[data-dev=duo-l] .pside,.phone[data-dev=duo-l] .pgap,.phone[data-dev=duo-l] .pfold{opacity:1}
+.phone[data-dev=duo-l] .pfold{left:431px;width:28px;top:0;bottom:0}
+.phone[data-dev=duo-l] .pfold span{left:50%;bottom:16px;transform:translateX(-50%)}
+.phone[data-dev=duo-l] .phb{display:none}
+/* Duo inner portrait 626x890: keeps horizontal bars; hinge horizontal at y=445, scrolling content passes under it */
+.phone[data-dev=duo-i]{width:650px;height:914px;border-radius:40px;padding:12px}
+.phone[data-dev=duo-i] .pscreen{border-radius:28px}
+.phone[data-dev=duo-l] .pfold,.phone[data-dev=duo-i] .pfold{transition:opacity .35s .8s}
+.phone[data-dev=duo-i] .pfold{opacity:1;left:0;right:0;top:431px;height:28px}
+.phone[data-dev=duo-i] .pfold span{right:12px;top:5px}
+/* switcher + caption */
+.devsw{position:absolute;display:flex;justify-content:center;gap:6px;flex-wrap:nowrap;overflow-x:auto;z-index:3;scrollbar-width:none}
+.devsw button{flex:none;font:600 13px/1 system-ui,"PingFang TC","Noto Sans TC",sans-serif;color:#d8d9dd;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:9px 14px;cursor:pointer}
+.devsw button[aria-pressed=true]{background:#f2eee6;color:#111;border-color:#f2eee6}
+.devsw button.fold{color:#ffcf7a;border-color:rgba(255,207,122,.45)}
+.devcap{position:absolute;text-align:center;font:500 12.5px/1.5 system-ui,"PingFang TC","Noto Sans TC",sans-serif;color:#a9abb2;z-index:3}
+.devcap a{color:#ffcf7a;text-decoration:none;white-space:nowrap}
+@media (max-width:900px){.devsw{justify-content:flex-start}.devsw button{padding:7px 10px;font-size:12px}.devcap{font-size:11px}}

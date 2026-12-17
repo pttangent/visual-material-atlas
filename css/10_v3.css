@@ -1,0 +1,47 @@
+/* v3: style-first + five groups */
+.gtabs{overflow-x:auto;scrollbar-width:none}.gtabs::-webkit-scrollbar{display:none}
+.gtab{flex:1 0 auto}
+.gletter.star{font-size:64px}
+.group[data-g=S] .ghead{background:linear-gradient(120deg,#2a2118,#141518 62%)}
+.group[data-g="1"] .ghead{background:linear-gradient(120deg,#26191f,#141518 60%)}
+.group[data-g="2"] .ghead{background:linear-gradient(120deg,#22201b,#141518 60%)}
+.group[data-g="3"] .ghead{background:linear-gradient(120deg,#1b2220,#141518 60%)}
+.group[data-g="4"] .ghead{background:linear-gradient(120deg,#1b2022,#141518 60%)}
+.group[data-g="5"] .ghead{background:linear-gradient(120deg,#1d1b24,#141518 60%)}
+.cat-head{grid-template-columns:1fr auto}
+.cat-head .cpall{grid-row:1/span 3;grid-column:2}
+.scope{margin:0;color:#d6d0c6;font-size:14px}
+.grid.g6{grid-template-columns:repeat(6,minmax(0,1fr))}
+@media (max-width:1180px){.grid.g6{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:820px){.grid.g6{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.pvw{position:relative}
+.refb{position:absolute;right:7px;top:7px;width:31%;aspect-ratio:4/3;border-radius:7px;overflow:hidden;background:#0d0e10;box-shadow:0 4px 14px rgba(0,0,0,.45),0 0 0 1.5px rgba(255,255,255,.85);z-index:2;transition:transform .2s}
+.refb img{width:100%;height:100%;object-fit:cover;display:block}
+.refb span{position:absolute;left:0;bottom:0;font:700 9.5px/1 "Noto Sans TC",sans-serif;letter-spacing:.08em;padding:3px 5px;background:rgba(10,10,12,.72);color:#fff;border-top-right-radius:5px}
+.refb:hover,.refb:focus-visible{transform:scale(1.06)}
+.k-dual .pv{background:#0f1012}
+/* detail extras */
+.abtn{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:999px;background:rgba(24,25,28,.82);border:1px solid #6b5a3e;color:var(--acc);font-size:13.5px;font-weight:700}
+.abtn[hidden]{display:none}
+.split{position:absolute;top:0;bottom:0;left:50%;width:0;z-index:3;pointer-events:none}
+.split[hidden]{display:none}
+.split:before{content:"";position:absolute;top:0;bottom:0;left:-1px;width:2px;background:rgba(255,255,255,.85);box-shadow:0 0 8px rgba(0,0,0,.5)}
+.split i{position:absolute;top:50%;left:-19px;width:38px;height:38px;margin-top:-19px;border-radius:50%;background:#f2eee6;box-shadow:0 2px 10px rgba(0,0,0,.5);pointer-events:auto;cursor:ew-resize;touch-action:none}
+.split i:before{content:"◀ ▶";position:absolute;inset:0;display:grid;place-items:center;font-size:10px;color:#222;letter-spacing:-1px}
+.split span{position:absolute;top:66px;font:700 12px/1 "Noto Sans TC",sans-serif;padding:6px 9px;border-radius:6px;background:rgba(8,9,11,.7);color:#f2eee6;white-space:nowrap}
+.split .sl{right:10px}.split .sr{left:10px}
+.split.off:before,.split.off i,.split.off .sl{display:none}
+.dref{display:grid;grid-template-columns:112px 1fr;gap:12px;align-items:start;margin:0 0 12px;padding:10px;border-radius:10px;background:rgba(255,255,255,.04);border:1px solid #2f3035}
+.dref[hidden]{display:none}
+.drefb{display:block;width:112px;aspect-ratio:4/3;border-radius:7px;overflow:hidden}.drefb img{width:100%;height:100%;object-fit:cover;display:block}
+.dref b{display:block;font-size:13px;line-height:1.4}.dref small{display:block;color:var(--mute);font-size:11.5px;margin-top:2px}.dref p{margin:4px 0 0;font-size:12.5px;color:#cfc9bf;line-height:1.5}
+#lb{position:fixed;inset:0;z-index:90;background:rgba(6,6,8,.9);display:grid;place-items:center;padding:24px}
+#lb[hidden]{display:none}
+#lb figure{margin:0;max-width:min(1100px,94vw);display:grid;gap:12px;justify-items:center}
+#lb img{max-width:100%;max-height:72vh;border-radius:8px;box-shadow:0 20px 60px rgba(0,0,0,.6);background:#111}
+#lb figcaption{max-width:760px;text-align:center;color:#ddd7cd;font-size:14px}
+#lb figcaption b{display:block;font-size:16px;color:#fff}#lb figcaption small{display:block;color:var(--mute);margin-top:2px}
+#lb figcaption p{margin:6px 0}#lb figcaption a{color:var(--acc)}
+.lbx{position:fixed;top:16px;right:18px;width:40px;height:40px;border-radius:50%;background:rgba(30,31,35,.9);border:1px solid #444;font-size:16px}
+@media (max-width:560px){.refb{width:36%}.dref{grid-template-columns:84px 1fr}.drefb{width:84px}.abtn{padding:7px 10px;font-size:12px}}
+@media (max-width:560px){.cat-head h2{flex:1 1 auto;min-width:60%}.cat-head .scope{flex-basis:100%;order:1;font-size:13px}.cat-head .control{order:2}.cat-head .cpall{order:3}}
